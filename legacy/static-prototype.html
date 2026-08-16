@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>for mehuu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* --- midnight aurora palette --- */
+    --night-0: #060310;
+    --night-1: #0C0618;
+    --night-2: #140B24;
+    --night-3: #1D1132;
+    --rose:     #FF5E8A;
+    --rose-soft:#FF8FB4;
+    --mauve:    #B18CF5;
+    --blue:     #6E8BFF;
+    --champagne:#FFD9A0;
+    --ivory:    #FFF0F5;
+    --ivory-dim:rgba(255,240,245,0.62);
+    --line:     rgba(255,240,245,0.14);
+
+    /* --- type --- */
+    --font-script: 'Great Vibes', cursive;
+    --font-serif:  'Cormorant Infant', Georgia, serif;
+    --font-sans:   'Nunito', system-ui, sans-serif;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 72px;
+
+    --z-bg: 0;
+    --z-content: 10;
+    --z-fixed: 100;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--night-0);
+    color: var(--ivory);
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.72;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--rose); color: var(--night-0); }
+
+  a, button { cursor: pointer; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100px;
+    z-index: var(--z-fixed);
+    background: var(--night-2);
+    color: var(--ivory);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    transition: top 180ms var(--ease);
+  }
+  .skip-link:focus { top: var(--space-4); }
+
+  /* ============ ambient: aurora + particles + grain ============ */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-bg);
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 85% -10%, rgba(177,140,245,0.16), transparent 55%),
+      radial-gradient(110% 90% at -10% 15%, rgba(255,94,138,0.13), transparent 55%),
+      radial-gradient(130% 100% at 50% 110%, rgba(110,139,255,0.12), transparent 60%),
+      var(--night-0);
+  }
+  .aurora__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+  .aurora__blob--rose  { width: 46vmax; height: 46vmax; background: rgba(255,94,138,0.35); top: -12%; left: -8%; animation: drift1 26s var(--ease) infinite alternate; }
+  .aurora__blob--mauve { width: 42vmax; height: 42vmax; background: rgba(177,140,245,0.32); bottom: -14%; right: -10%; animation: drift2 32s var(--ease) infinite alternate; }
+  .aurora__blob--blue  { width: 38vmax; height: 38vmax; background: rgba(110,139,255,0.30); top: 30%; left: 55%; animation: drift3 38s var(--ease) infinite alternate; }
+  @keyframes drift1 { to { transform: translate(12%, 10%) scale(1.1); } }
+  @keyframes drift2 { to { transform: translate(-14%, -8%) scale(1.15); } }
+  @keyframes drift3 { to { transform: translate(-10%, 14%) scale(0.95); } }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-bg);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    bottom: -4vh;
+    color: rgba(255,240,245,0.5);
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-108vh) translateX(var(--sway, 0)); opacity: 0; }
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-fixed);
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ shared ============ */
+  .section {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-5);
+  }
+  .section--full { max-width: none; padding: 0; }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    text-align: center;
+  }
+  .script-title {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(44px, 7vw, 78px);
+    line-height: 1.15;
+    text-align: center;
+    color: var(--ivory);
+    background: linear-gradient(100deg, var(--champagne) 0%, var(--rose) 55%, var(--mauve) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 26px rgba(255,94,138,0.25));
+    margin-top: var(--space-2);
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--ivory-dim);
+    max-width: 60ch;
+    margin: var(--space-3) auto 0;
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(29,17,50,0.55), rgba(12,6,24,0.55));
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 50px;
+    padding: var(--space-3) var(--space-6);
+    border-radius: 999px;
+    border: 1px solid rgba(255,94,138,0.45);
+    background: linear-gradient(120deg, rgba(255,94,138,0.18), rgba(177,140,245,0.18));
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 26px rgba(255,94,138,0.18), inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--rose);
+    box-shadow: 0 0 40px rgba(255,94,138,0.4), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  .btn:active { transform: translateY(0) scale(0.98); }
+
+  .field {
+    width: 100%;
+    min-height: 50px;
+    padding: var(--space-3) var(--space-4);
+    background: rgba(6,3,16,0.55);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--ivory);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  }
+  .field:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(255,94,138,0.18); }
+  .field::placeholder { color: rgba(255,240,245,0.35); }
+  .field:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 90ms; }
+  .reveal-delay-2 { transition-delay: 180ms; }
+  .reveal-delay-3 { transition-delay: 270ms; }
+
+  /* ============ hero ============ */
+  .hero {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: var(--space-6) var(--space-5);
+    position: relative;
+  }
+  .hero__inner { max-width: 800px; }
+  .hero__halo {
+    width: min(420px, 80vw);
+    aspect-ratio: 1;
+    margin: 0 auto var(--space-6);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,217,160,0.35), transparent 42%),
+      radial-gradient(circle at 65% 65%, rgba(255,94,138,0.4), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(177,140,245,0.28), transparent 60%);
+    filter: blur(6px);
+    position: relative;
+    display: grid;
+    place-items: center;
+    animation: haloPulse 7s ease-in-out infinite;
+  }
+  @keyframes haloPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+  .hero__halo-inner {
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255,240,245,0.25);
+    background: radial-gradient(circle at 50% 40%, rgba(255,240,245,0.14), rgba(6,3,16,0.5));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 60px rgba(255,94,138,0.25);
+  }
+  .hero__halo-script {
+    font-family: var(--font-script);
+    font-size: clamp(20px, 4vw, 34px);
+    color: var(--ivory);
+    text-shadow: 0 0 30px rgba(255,94,138,0.5);
+    text-align: center;
+    line-height: 1.2;
+    padding: var(--space-3);
+  }
+  .hero__title {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(52px, 11vw, 116px);
+    line-height: 1.05;
+    background: linear-gradient(100deg, var(--champagne), var(--rose) 55%, var(--mauve));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 40px rgba(255,94,138,0.35));
+  }
+  .hero__sub {
+    font-size: clamp(19px, 2.4vw, 25px);
+    font-style: italic;
+    color: var(--ivory-dim);
+    margin-top: var(--space-4);
+    max-width: 46ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero__date {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-top: var(--space-5);
+  }
+  .hero__cta { margin-top: var(--space-7); }
+  .hero__scroll {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--ivory-dim);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .hero__scroll svg { width: 18px; height: 18px; animation: bounceY 2s ease-in-out infinite; }
+  @keyframes bounceY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  /* ============ story timeline ============ */
+  .timeline {
+    position: relative;
+    margin-top: var(--space-7);
+    padding-left: var(--space-5);
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(255,94,138,0.7) 12%, rgba(177,140,245,0.7) 88%, transparent);
+    box-shadow: 0 0 14px rgba(255,94,138,0.4);
+  }
+  .timeline__entry {
+    position: relative;
+    margin-bottom: var(--space-7);
+    padding-left: var(--space-5);
+  }
+  .timeline__dot {
+    position: absolute;
+    left: -27px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rose));
+    box-shadow: 0 0 0 4px rgba(255,94,138,0.15), 0 0 22px rgba(255,94,138,0.6);
+  }
+  .timeline__date {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mauve);
+  }
+  .timeline__file {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ivory-dim);
+    margin: var(--space-1) 0 var(--space-3);
+  }
+  .timeline__body { color: var(--ivory); max-width: 58ch; font-size: clamp(19px, 1.9vw, 23px); }
+  .timeline__card {
+    padding: var(--space-6) var(--space-6);
+    margin-bottom: var(--space-7);
+    text-align: center;
+  }
+  .timeline__card-date {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: var(--space-3);
+  }
+  .timeline__card-text {
+    font-family: var(--font-script);
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.25;
+    background: linear-gradient(100deg, var(--champagne), var(--ivory) 55%, var(--mauve));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,94,138,0.3));
+    white-space: pre-line;
+  }
+
+  /* ============ photos ============ */
+  .photo-grid {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-5);
+  }
+  .photo {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+    background: linear-gradient(165deg, rgba(255,240,245,0.97), rgba(238,222,231,0.97));
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+  }
+  .photo:hover { transform: rotate(0deg) translateY(-6px) scale(1.02); box-shadow: 0 26px 60px rgba(0,0,0,0.55); }
+  .photo__frame {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background:
+      repeating-linear-gradient(45deg, rgba(120,80,110,0.06) 0 3px, transparent 3px 7px),
+      #EDE1EA;
+    border-radius: 3px;
+    color: rgba(120,80,110,0.45);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.7;
+    padding: var(--space-2);
+  }
+  .photo__caption {
+    margin-top: var(--space-3);
+    font-family: var(--font-script);
+    font-size: 24px;
+    line-height: 1.15;
+    color: #8A3E5C;
+    text-align: center;
+  }
+  .photo__file {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(120,80,110,0.6);
+    text-align: center;
+    margin-top: var(--space-1);
+  }
+  .photo--pinned {
+    border: 2px solid var(--rose);
+    box-shadow: 0 0 0 1px rgba(255,94,138,0.3), 0 0 46px rgba(255,94,138,0.35), 0 16px 40px rgba(0,0,0,0.5);
+  }
+
+  /* ============ generator + reasons + chat ============ */
+  .card-grid {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .card {
+    padding: var(--space-6);
+  }
+  .card__title {
+    font-family: var(--font-script);
+    font-size: clamp(34px, 5vw, 46px);
+    font-weight: 400;
+    background: linear-gradient(100deg, var(--champagne), var(--rose));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--space-2);
+  }
+  .card__desc { color: var(--ivory-dim); margin-bottom: var(--space-5); font-size: 19px; }
+
+  .generator__controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .generator__output {
+    min-height: 170px;
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    background: rgba(6,3,16,0.4);
+    padding: var(--space-5);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--ivory-dim);
+  }
+
+  .reasons__button-wrap { text-align: center; margin-bottom: var(--space-5); }
+  .reasons__list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+  .reasons__list::-webkit-scrollbar { width: 6px; }
+  .reasons__list::-webkit-scrollbar-thumb { background: rgba(255,94,138,0.4); border-radius: 999px; }
+  .reason-line {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-left: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 20px;
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+  }
+  .reason-line:nth-child(odd) { background: rgba(255,240,245,0.03); }
+  .reason-line:hover { border-left-color: var(--rose); background: rgba(255,94,138,0.07); }
+  .reason-line__num {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--rose);
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .chat { display: flex; flex-direction: column; gap: var(--space-3); min-height: 280px; }
+  .chat__thread {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+  }
+  .chat__thread::-webkit-scrollbar { width: 6px; }
+  .chat__thread::-webkit-scrollbar-thumb { background: rgba(255,94,138,0.4); border-radius: 999px; }
+  .chat__bubble {
+    max-width: 82%;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 18px;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .chat__bubble--mehuu {
+    align-self: flex-start;
+    background: rgba(177,140,245,0.14);
+    border: 1px solid rgba(177,140,245,0.25);
+    border-bottom-left-radius: 5px;
+  }
+  .chat__bubble--you {
+    align-self: flex-end;
+    background: linear-gradient(120deg, rgba(255,94,138,0.22), rgba(255,217,160,0.16));
+    border: 1px solid rgba(255,94,138,0.35);
+    border-bottom-right-radius: 5px;
+  }
+  .chat__bubble b {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+    color: var(--mauve);
+  }
+  .chat__bubble--you b { color: var(--champagne); }
+  .chat__input { display: flex; gap: var(--space-2); align-items: flex-end; }
+  .chat__input .field { flex: 1; }
+  .chat__status {
+    margin-top: var(--space-1);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--rose);
+  }
+
+  /* ============ finale ============ */
+  .finale {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: var(--space-6) var(--space-5);
+    position: relative;
+    background:
+      radial-gradient(circle at 50% 60%, rgba(255,94,138,0.14), transparent 55%),
+      var(--night-0);
+  }
+  .finale__eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    margin-bottom: var(--space-6);
+  }
+  .finale__line {
+    font-family: var(--font-script);
+    font-size: clamp(46px, 9vw, 110px);
+    line-height: 1.15;
+    background: linear-gradient(100deg, var(--champagne), var(--rose) 60%, var(--mauve));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 46px rgba(255,94,138,0.4));
+    max-width: 16ch;
+    margin: 0 auto;
+  }
+  .finale__reboot {
+    margin-top: var(--space-7);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+  }
+
+  /* ============ footer ============ */
+  .site-footer {
+    position: relative;
+    z-index: var(--z-content);
+    text-align: center;
+    padding: var(--space-8) var(--space-5) var(--space-6);
+    font-family: var(--font-script);
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--ivory-dim);
+  }
+
+  /* ============ responsive ============ */
+  @media (max-width: 640px) {
+    .section { padding: var(--space-6) var(--space-4); }
+    .timeline { padding-left: var(--space-4); }
+    .timeline__entry { padding-left: var(--space-4); }
+    .card { padding: var(--space-5) var(--space-4); }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+    .hero__scroll { display: none; }
+  }
+
+  @media (min-width: 900px) {
+    .card-grid { grid-template-columns: 1fr 1fr; }
+    .card-grid .card:first-child { grid-column: 1 / -1; }
+  }
+
+  /* ============ reduced motion ============ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    .particle { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#story">skip to our story</a>
+
+<!-- ambient -->
+<div class="aurora" aria-hidden="true">
+  <div class="aurora__blob aurora__blob--rose"></div>
+  <div class="aurora__blob aurora__blob--mauve"></div>
+  <div class="aurora__blob aurora__blob--blue"></div>
+</div>
+<div id="particles" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero__inner">
+    <div class="hero__halo" aria-hidden="true">
+      <div class="hero__halo-inner">
+        <span class="hero__halo-script" data-bind="hero.halo"></span>
+      </div>
+    </div>
+    <h1 class="hero__title" data-bind="hero.title"></h1>
+    <p class="hero__sub" data-bind="hero.subtitle"></p>
+    <p class="hero__date" data-bind="hero.date"></p>
+    <div class="hero__cta">
+      <a class="btn" href="#story" data-bind="hero.cta"></a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</header>
+
+<!-- ==================== STORY ==================== -->
+<section id="story" class="section" aria-label="Our story">
+  <p class="eyebrow reveal" data-bind="story.eyebrow"></p>
+  <h2 class="script-title reveal reveal-delay-1" data-bind="story.title"></h2>
+  <p class="section-sub reveal reveal-delay-2" data-bind="story.subtitle"></p>
+
+  <div class="timeline" id="story-timeline" aria-label="Timeline"></div>
+
+  <div class="timeline__card glass reveal" id="story-glow" aria-hidden="false">
+    <p class="timeline__card-date" data-bind="story.glowDate"></p>
+    <p class="timeline__card-text" data-bind="story.glowText"></p>
+  </div>
+</section>
+
+<!-- ==================== PHOTOS ==================== -->
+<section id="photos" class="section" aria-label="Our photos">
+  <p class="eyebrow reveal" data-bind="photos.eyebrow"></p>
+  <h2 class="script-title reveal reveal-delay-1" data-bind="photos.title"></h2>
+  <p class="section-sub reveal reveal-delay-2" data-bind="photos.subtitle"></p>
+  <div class="photo-grid" id="photo-grid" aria-label="Photos"></div>
+</section>
+
+<!-- ==================== INTERACTIVE CARDS ==================== -->
+<section id="magic" class="section" aria-label="Little things">
+  <p class="eyebrow reveal" data-bind="magic.eyebrow"></p>
+  <h2 class="script-title reveal reveal-delay-1" data-bind="magic.title"></h2>
+
+  <div class="card-grid">
+    <!-- story generator -->
+    <article class="card glass reveal" aria-label="Memory to story generator">
+      <h3 class="card__title" data-bind="storyGen.title"></h3>
+      <p class="card__desc" data-bind="storyGen.desc"></p>
+      <div class="generator__controls">
+        <label class="label" for="story-memory" data-bind="storyGen.fieldLabel"></label>
+        <select class="field" id="story-memory"></select>
+        <button class="btn" type="button" data-bind="storyGen.buttonLabel"></button>
+      </div>
+      <div class="generator__output" id="story-output" aria-live="polite">
+        <span data-bind="storyGen.placeholder"></span>
+      </div>
+    </article>
+
+    <!-- reasons -->
+    <article class="card glass reveal reveal-delay-1" aria-label="Infinite reasons">
+      <h3 class="card__title" data-bind="reasons.title"></h3>
+      <p class="card__desc" data-bind="reasons.desc"></p>
+      <div class="reasons__button-wrap">
+        <button class="btn" type="button" data-bind="reasons.buttonLabel"></button>
+      </div>
+      <div class="reasons__list" id="reasons-list" aria-label="Reasons"></div>
+    </article>
+
+    <!-- chat -->
+    <article class="card glass reveal" aria-label="Ask mehuu anything">
+      <h3 class="card__title" data-bind="chat.title"></h3>
+      <p class="card__desc" data-bind="chat.desc"></p>
+      <div class="chat">
+        <div class="chat__thread" id="chat-thread" aria-label="Messages"></div>
+        <div class="chat__input">
+          <input class="field" type="text" id="chat-input" autocomplete="off"
+                 aria-label="Message" data-bind-placeholder="chat.placeholder">
+          <button class="btn" type="button" id="chat-send" disabled>SEND</button>
+        </div>
+        <p class="chat__status" data-bind="chat.status"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== FINALE ==================== -->
+<section id="finale" class="finale" aria-label="Finale">
+  <div>
+    <p class="finale__eyebrow" data-bind="finale.eyebrow"></p>
+    <p class="finale__line" data-bind="finale.line"></p>
+    <p class="finale__reboot" data-bind="finale.reboot"></p>
+  </div>
+</section>
+
+<footer class="site-footer" data-bind="footer.line"></footer>
+
+<script>
+  'use strict';
+
+  /* =====================================================================
+   * CONFIG -- ALL personal content lives here.
+   * =================================================================== */
+  const CONFIG = {
+    hero: {
+      halo: 'for the one who makes midnight my favourite time',
+      title: 'for mehuu',
+      subtitle: 'a little corner of the internet i built, just for you — where every page reminds you how much you are loved.',
+      date: 'dec 31, 2024 · and every day since',
+      cta: 'come inside'
+    },
+
+    story: {
+      eyebrow: 'chapter one',
+      title: 'our story',
+      subtitle: 'the way the machine remembers it — the moments that quietly became everything.',
+      glowDate: '2025-01-28',
+      glowText: 'midnight,\nit officially began',
+      entries: [
+        {
+          date: 'dec 31, 2024',
+          file: 'the night we met',
+          body: 'A year ending, a room full of strangers — and then you. It did not feel like an ending. It felt like the first page.'
+        },
+        {
+          date: 'jan 28, 2025',
+          file: 'the midnight it began',
+          body: 'Midnight on the dot. No grand speech, no fireworks — just the quiet click of two hearts deciding to be each other\u2019s.'
+        },
+        {
+          date: 'every night since',
+          file: 'our late-night lobbies',
+          body: 'Late-night matches turned into late-night talks. Somewhere in the lobby, \u201Cour place\u201D was built — no address, just a server and you.'
+        }
+      ]
+    },
+
+    photos: {
+      eyebrow: 'chapter two',
+      title: 'our photos',
+      subtitle: 'small pieces of us — each one a little heartbeat you can tap and keep.',
+      label: '// photo files',
+      frames: [
+        { file: 'the first smile',      caption: 'the one that gets me every time', pinned: true },
+        { file: 'the night it began',   caption: 'where midnight changed everything', pinned: false },
+        { file: 'our late-night lobby', caption: 'our place, always', pinned: false },
+        { file: 'us',                   caption: 'just us', pinned: false }
+      ]
+    },
+
+    magic: {
+      eyebrow: 'chapter three',
+      title: 'little things',
+      subtitle: ''
+    },
+
+    storyGen: {
+      title: 'remember it again',
+      desc: 'pick a memory, and i will turn it into a fresh little story — the same moment, told a hundred different ways.',
+      fieldLabel: 'choose a memory',
+      buttonLabel: 'rewrite this memory',
+      placeholder: 'your new story will appear here...',
+      options: [
+        'the night we met',
+        'the midnight it began',
+        'our late-night lobbies'
+      ]
+    },
+
+    reasons: {
+      title: 'a thousand reasons',
+      desc: 'one button. infinite reasons. press it as many times as you need to be reminded.',
+      buttonLabel: 'one more reason',
+      seed: [
+        'the way your smile finds me across any room',
+        'you say the sweetest things without even trying',
+        'late-night lobbies that never wanted to end',
+        'the way you make ordinary days feel like holidays'
+      ]
+    },
+
+    chat: {
+      title: 'ask me anything',
+      desc: 'a tiny version of me, built just for you. ask it anything.',
+      placeholder: 'ask me anything...',
+      status: 'STATUS: forever yours',
+      seed: [
+        { from: 'mehuu', text: 'hi :)' },
+        { from: 'you',  text: 'hey, love. ask me anything.' }
+      ]
+    },
+
+    finale: {
+      eyebrow: 'and if you ever wonder',
+      line: 'even in the next life too',
+      reboot: '_ always, and again _'
+    },
+
+    footer: {
+      line: 'made for mehuu — from scratch, from the heart'
+    },
+
+    /* AI features. Real keys are NOT stored here -- the site reads
+       environment variables the owner sets (see .env.example in a
+       later phase). Interactivity ships in a later phase. */
+    ai: {
+      enabled: false,
+      envKey:     'USER_LLM_API_KEY',
+      envBaseUrl: 'USER_LLM_BASE_URL',
+      envModel:   'USER_LLM_MODEL',
+      defaultModel: 'deepseek-chat',
+      features: {
+        reasonGenerator: true,
+        chat: true,
+        memoryToStory: true
+      }
+    }
+  };
+
+  /* =====================================================================
+   * render helpers (structure only -- interactive logic ships later)
+   * =================================================================== */
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* data-bind="a.b.c" -> CONFIG.a.b.c */
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    var value = CONFIG;
+    el.getAttribute('data-bind').split('.').forEach(function (key) { value = value[key]; });
+    el.textContent = value;
+  });
+  document.querySelectorAll('[data-bind-placeholder]').forEach(function (el) {
+    var value = CONFIG;
+    el.getAttribute('data-bind-placeholder').split('.').forEach(function (key) { value = value[key]; });
+    el.setAttribute('placeholder', value);
+  });
+
+  /* story timeline */
+  var storyTimeline = document.getElementById('story-timeline');
+  CONFIG.story.entries.forEach(function (entry) {
+    var wrap = document.createElement('div');
+    wrap.className = 'timeline__entry reveal';
+    var dot = document.createElement('span');
+    dot.className = 'timeline__dot';
+    var date = document.createElement('p');
+    date.className = 'timeline__date';
+    date.textContent = entry.date;
+    var file = document.createElement('p');
+    file.className = 'timeline__file';
+    file.textContent = entry.file;
+    var body = document.createElement('p');
+    body.className = 'timeline__body';
+    body.textContent = entry.body;
+    wrap.appendChild(dot);
+    wrap.appendChild(date);
+    wrap.appendChild(file);
+    wrap.appendChild(body);
+    storyTimeline.appendChild(wrap);
+  });
+
+  /* photo frames */
+  var photoGrid = document.getElementById('photo-grid');
+  CONFIG.photos.frames.forEach(function (frame, i) {
+    var fig = document.createElement('figure');
+    fig.className = 'photo' + (frame.pinned ? ' photo--pinned' : '') + ' reveal';
+    fig.style.setProperty('--tilt', ((i % 2 === 0 ? 1 : -1) * (1.5 + (i % 3))) + 'deg');
+    var frameEl = document.createElement('div');
+    frameEl.className = 'photo__frame';
+    frameEl.textContent = 'your photo here';
+    var caption = document.createElement('figcaption');
+    caption.className = 'photo__caption';
+    caption.textContent = frame.caption;
+    var file = document.createElement('p');
+    file.className = 'photo__file';
+    file.textContent = frame.file;
+    fig.appendChild(frameEl);
+    fig.appendChild(caption);
+    fig.appendChild(file);
+    photoGrid.appendChild(fig);
+  });
+
+  /* reasons seed */
+  var reasonsList = document.getElementById('reasons-list');
+  CONFIG.reasons.seed.forEach(function (reason, i) {
+    var line = document.createElement('div');
+    line.className = 'reason-line';
+    var num = document.createElement('span');
+    num.className = 'reason-line__num';
+    num.textContent = '0' + (i + 1);
+    var txt = document.createElement('span');
+    txt.textContent = reason;
+    line.appendChild(num);
+    line.appendChild(txt);
+    reasonsList.appendChild(line);
+  });
+
+  /* chat seed */
+  var chatThread = document.getElementById('chat-thread');
+  CONFIG.chat.seed.forEach(function (msg) {
+    var bubble = document.createElement('div');
+    bubble.className = 'chat__bubble chat__bubble--' + msg.from;
+    var who = document.createElement('b');
+    who.textContent = msg.from;
+    var txt = document.createElement('span');
+    txt.textContent = msg.text;
+    bubble.appendChild(who);
+    bubble.appendChild(txt);
+    chatThread.appendChild(bubble);
+  });
+
+  /* story generator: memory dropdown */
+  var memorySelect = document.getElementById('story-memory');
+  CONFIG.storyGen.options.forEach(function (opt) {
+    var o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    memorySelect.appendChild(o);
+  });
+
+  /* =====================================================================
+   * ambient: floating particles + scroll reveals (non-interactive)
+   * =================================================================== */
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  (function makeParticles() {
+    if (reducedMotion) return;
+    var field = document.getElementById('particles');
+    var glyphs = ['\u2665', '\u2726', '\u00B7', '\u2666'];
+    var count = Math.min(26, Math.floor(window.innerWidth / 70));
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = glyphs[i % glyphs.length];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.fontSize = (10 + Math.random() * 16) + 'px';
+      p.style.animationDuration = (9 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.setProperty('--sway', ((Math.random() * 60) - 30) + 'px');
+      p.style.color = i % 3 === 0 ? 'rgba(255,143,180,0.5)' : 'rgba(255,240,245,0.45)';
+      frag.appendChild(p);
+    }
+    field.appendChild(frag);
+  })();
+
+  (function scrollReveals() {
+    var targets = document.querySelectorAll('.reveal');
+    if (reducedMotion) { return; }
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (t) { t.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "for-mehuu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private romantic gift website for Mehuu - full MERN stack",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "seed": "npm run seed -w server",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
